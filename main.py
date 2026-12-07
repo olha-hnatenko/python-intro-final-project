@@ -36,15 +36,29 @@ def process_data(data):
 
 
 def display_results(results):
-    """Print results to the terminal in a readable format."""
-    pass
+    """Print the matching books in a readable format."""
+    if not results:
+        print("No books found.")
+        return
+
+    print(f"\nShowing {len(results)} result(s):")
+    for number, book in enumerate(results, start=1):
+        print(f"{number}. {book['title']}")
+        print(f"   Author: {book['author']} | First published: {book['year']}")
 
 
 def main():
-    data = fetch_data("Harry Potter")
-    if data:
-        books = process_data(data)
-        print(books[:1])
+    title = input("Enter a book title: ").strip()
+    if not title:
+        print("Please enter a book title.")
+        return
+
+    data = fetch_data(title)
+    if not data:
+        return
+
+    books = process_data(data)
+    display_results(books)
 
 
 if __name__ == "__main__":
