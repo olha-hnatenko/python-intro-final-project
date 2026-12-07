@@ -20,8 +20,19 @@ def fetch_data(title):
 
 
 def process_data(data):
-    """Extract and transform the fields you need. Returns a list of dictionaries."""
-    pass
+    """Convert Open Library records into a list of book dictionaries."""
+    books = []
+
+    for record in data.get("docs", []):
+        authors = record.get("author_name") or []
+        book = {
+            "title": record.get("title") or "Unknown title",
+            "author": ", ".join(authors) or "Unknown author",
+            "year": record.get("first_publish_year") or "Unknown",
+        }
+        books.append(book)
+
+    return books
 
 
 def display_results(results):
@@ -32,7 +43,8 @@ def display_results(results):
 def main():
     data = fetch_data("Harry Potter")
     if data:
-        print(data["docs"][:1])
+        books = process_data(data)
+        print(books[:1])
 
 
 if __name__ == "__main__":
