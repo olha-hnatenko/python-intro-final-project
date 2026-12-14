@@ -24,3 +24,14 @@ At the `Enter a book title:` prompt, type a full title or part of a title,
 such as `Harry Potter`, and press Enter. The program prints a numbered
 list of matching books. It displays a message if the title is empty,
 no books match, or the API request fails.
+
+## Data Cleaning Decisions
+
+I chose Option B. My program saves the book title, author, and year
+in `books.csv`.
+
+- **Title:** If a book has no title, I skip it.
+- **Author:** If a book has more than one author, I put all the names
+  in one column. If there is no author, I write `Unknown author`.
+- **Year:** I use `int()` to turn the year into a whole number.
+  If the year is missing or `int()` gives an error, I write `Unknown`.

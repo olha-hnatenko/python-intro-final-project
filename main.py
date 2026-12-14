@@ -1,3 +1,5 @@
+import csv
+import os
 import requests
 
 API_URL = "https://openlibrary.org/search.json"  # Replace with your chosen API endpoint
@@ -24,11 +26,18 @@ def process_data(data):
     books = []
 
     for record in data.get("docs", []):
+        title = record.get("title")
+        if not title:
+            continue
         authors = record.get("author_name") or []
+        try:
+            year = int(str(record.get("first_publish_year")))
+        except ValueError:
+            year = "Unknown"
         book = {
-            "title": record.get("title") or "Unknown title",
+            "title": title,
             "author": ", ".join(authors) or "Unknown author",
-            "year": record.get("first_publish_year") or "Unknown",
+            "year": year,
         }
         books.append(book)
 
@@ -46,6 +55,11 @@ def display_results(results):
         print(f"{number}. {book['title']}")
         print(f"   Author: {book['author']} | First published: {book['year']}")
 
+def export_to_csv(books, filename):
+    with open(filename, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=["title", "author", "year"])
+        writer.writeheader()
+        writer.writerows(books)
 
 def main():
     title = input("Enter a book title: ").strip()
@@ -59,7 +73,9 @@ def main():
 
     books = process_data(data)
     display_results(books)
-
+    if books:
+        export_to_csv(books, "books.csv")
+        print("CSV saved to:", os.path.abspath("books.csv"))
 
 if __name__ == "__main__":
     main()
