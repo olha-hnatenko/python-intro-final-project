@@ -1,42 +1,41 @@
-# [Project Title]
+# Open Library Book Search
 
-A brief one- or two-sentence description of what this program does.
+A Python command-line tool that searches for books by title using the
+[Open Library Search API](https://openlibrary.org/dev/docs/api/search).
+It shows up to 10 results with the title, author, and first publication year.
 
-## API
+## Install
 
-This project uses the [API Name](https://api-url-here.com) API.
+From the project folder, run these commands on macOS or Linux:
 
-## Installation
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/your-username/python-intro-final-project.git
-   cd python-intro-final-project
-   ```
-
-2. Create and activate a virtual environment:
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate      # macOS/Linux
-   # .venv\Scripts\activate       # Windows
-   ```
-
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-## Usage
+## Run
 
 ```bash
 python main.py
 ```
 
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+At the `Enter a book title:` prompt, type a full title or part of a title,
+such as `Harry Potter`, and press Enter. The program prints a numbered
+list of matching books. It displays a message if the title is empty,
+no books match, or the API request fails.
 
-## CLI Interactions
+## Data Cleaning Decisions
 
-Describe each interaction your CLI supports. For example:
+I chose Option B. My program saves the book title, author, and year
+in `books.csv`.
 
-- **Filter by region** — enter a region name to see all matching records
-- **Look up by name** — enter a name to see details for one specific record
+- **Title:** If a book has no title, I skip it.
+- **Author:** If a book has more than one author, I put all the names
+  in one column. If there is no author, I write `Unknown author`.
+- **Year:** I use `int()` to turn the year into a whole number.
+  If the year is missing or `int()` gives an error, I write `Unknown`.
+
+## Video Demo
+
+[Watch my final project demo on Loom](https://www.loom.com/share/3ebaaa2db5034ec99170fd65832dc45b)
