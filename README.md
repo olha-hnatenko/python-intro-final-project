@@ -35,3 +35,7 @@ in `books.csv`.
   in one column. If there is no author, I write `Unknown author`.
 - **Year:** I use `int()` to turn the year into a whole number.
   If the year is missing or `int()` gives an error, I write `Unknown`.
+
+## Video Demo
+
+[Watch my final project demo on Loom](https://www.loom.com/share/3ebaaa2db5034ec99170fd65832dc45b)
